@@ -157,7 +157,7 @@ describe("SeasonTemplates — contenu des Essentiels", function()
         }, contentOf("pve"))
     end)
 
-    it("Monde : événement mondial, logement et Comptoir", function()
+    it("Monde : événement bonus, logement et Comptoir", function()
         assert.same({
             { "TPL_WORLD_EVENT",  "weekly",  "char" },
             { "TPL_HOUSING",      "weekly",  "account" },
@@ -167,6 +167,11 @@ describe("SeasonTemplates — contenu des Essentiels", function()
 
     it("ne contient que ces deux catégories", function()
         assert.equals(2, #SeasonTemplates.GetCategories("essentials"))
+    end)
+
+    it("nomme la quête d'événement comme l'événement bonus de la semaine", function()
+        assert.equals("Weekly bonus event quest", L.TPL_WORLD_EVENT)
+        assert.equals("Événement bonus de la semaine (quête hebdo)", loadFrenchOnly().TPL_WORLD_EVENT)
     end)
 end)
 
@@ -331,7 +336,7 @@ describe("SeasonTemplates.Remove", function()
         SeasonTemplates.Import("essentials", { pve = true, world = true })
 
         assert.equals(3, SeasonTemplates.Remove("essentials", { pve = true }))
-        assert.equals(1, #db.profile.tasks) -- il reste l'événement mondial
+        assert.equals(1, #db.profile.tasks) -- il reste l'événement bonus
         assert.equals(L.TPL_WORLD_EVENT, db.profile.tasks[1].label)
         assert.equals(2, #db.global.tasks)
     end)

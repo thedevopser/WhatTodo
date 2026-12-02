@@ -51,7 +51,7 @@ L.TPL_CAT_WORLD     = "World"
 L.TPL_GREAT_VAULT   = "Great Vault"
 L.TPL_MYTHIC_PLUS   = "Mythic+ (best keys)"
 L.TPL_BOUNTIFUL_DELVE = "Bountiful Delves (keys)"
-L.TPL_WORLD_EVENT   = "World event weekly quest"
+L.TPL_WORLD_EVENT   = "Weekly bonus event quest"
 L.TPL_HOUSING       = "Housing weekly quest"
 L.TPL_TRADING_POST  = "Trading Post"
 

@@ -52,7 +52,7 @@ L.TPL_CAT_WORLD     = "Monde"
 L.TPL_GREAT_VAULT   = "Grand Coffre"
 L.TPL_MYTHIC_PLUS   = "Mythique+ (meilleures clés)"
 L.TPL_BOUNTIFUL_DELVE = "Gouffres abondants (clés)"
-L.TPL_WORLD_EVENT   = "Quête hebdo d'événement mondial"
+L.TPL_WORLD_EVENT   = "Événement bonus de la semaine (quête hebdo)"
 L.TPL_HOUSING       = "Quête hebdo de logement"
 L.TPL_TRADING_POST  = "Comptoir"
 
