@@ -112,6 +112,6 @@ L.THEME_BLIZZARD    = "Blizzard"
 L.THEME_TRANSPARENT = "Transparent"
 
 -- Popup de nouveautés
-L.CHANGELOG_TITLE   = "WhatTodo — Nouveautés (1.7.0)"
-L.CHANGELOG_BODY    = "Les templates de tâches sont refaits pour le patch 12.1.5. Le template Midnight 12.1.5 ne contient que les nouveautés du patch : L'invasion des Aqir, le Labyrinthe de Kindo'jan, le raid de Kith'ix et les recherches d'Orin. Le nouveau template Essentiels regroupe ce qui reste d'un patch à l'autre : Grand Coffre, Mythique+, Gouffres abondants, événement mondial, logement et Comptoir.\n\nLes tâches importées depuis les saisons 1 et 2 ont été nettoyées. Celles que reprennent les Essentiels restent dans votre liste avec leur avancement ; vos propres tâches ne sont pas touchées."
+L.CHANGELOG_TITLE   = "WhatTodo — Nouveautés (1.8.0)"
+L.CHANGELOG_BODY    = "Template du patch 12.1.7 : Midnight 12.1.7 remplace Midnight 12.1.5 et regroupe désormais tout ce qui reste d'actualité pendant le patch. L'invasion des Aqir, le Labyrinthe de Kindo'jan, le raid de Kith'ix et les recherches d'Orin restent, rejoints par Les Voies temporelles turbulentes VI, le Grinch du Voile d'hiver et le plafond hebdo d'Entrelacs de l'histoire.\n\nLes tâches importées depuis le template 12.1.5 sont conservées avec leur avancement et rattachées au 12.1.7. Dans les Essentiels, la tâche d'événement mondial devient « Événement bonus de la semaine (quête hebdo) »."
 L.CHANGELOG_CLOSE   = "Compris"

@@ -110,6 +110,6 @@ L.THEME_BLIZZARD    = "Blizzard"
 L.THEME_TRANSPARENT = "Transparent"
 
 -- Popup de nouveautés
-L.CHANGELOG_TITLE   = "WhatTodo — What's new (1.7.0)"
-L.CHANGELOG_BODY    = "Task templates have been rebuilt for patch 12.1.5. The Midnight 12.1.5 template only holds what the patch added: Aqir Invasion, Labyrinth of Kindo'jan, the Kith'ix raid and Orin's research. The new Essentials template gathers what carries over from patch to patch: Great Vault, Mythic+, Bountiful Delves, world event, housing and Trading Post.\n\nThe Season 1 and Season 2 tasks you had imported have been cleaned up. Those covered by Essentials stay in your list with their progress; your own tasks are untouched."
+L.CHANGELOG_TITLE   = "WhatTodo — What's new (1.8.0)"
+L.CHANGELOG_BODY    = "Patch 12.1.7 template: Midnight 12.1.7 replaces Midnight 12.1.5 and now holds everything still current during the patch. Aqir Invasion, Labyrinth of Kindo'jan, the Kith'ix raid and Orin's research stay, joined by Turbulent Timeways VI, Winter Veil's Greench and the Talebound weekly cap.\n\nTasks you imported from the 12.1.5 template are kept with their progress and now belong to 12.1.7. In Essentials, the world event task is renamed \"Weekly bonus event quest\"."
 L.CHANGELOG_CLOSE   = "Got it"

@@ -1,7 +1,7 @@
 # WhatTodo
 
-![Version](https://img.shields.io/badge/version-1.7.0-blue)
-![WoW Interface](https://img.shields.io/badge/WoW-12.1.5%20Midnight-orange)
+![Version](https://img.shields.io/badge/version-1.8.0-blue)
+![WoW Interface](https://img.shields.io/badge/WoW-12.1.7%20Midnight-orange)
 ![Lua](https://img.shields.io/badge/Lua-5.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -13,7 +13,7 @@
 
 ### Présentation
 
-WhatTodo est un addon World of Warcraft (Midnight, 12.1.5) qui affiche une **liste de tâches** se réinitialisant automatiquement selon leur fréquence. Chaque tâche et son état de complétion sont persistés **par personnage** via AceDB.
+WhatTodo est un addon World of Warcraft (Midnight, 12.1.7) qui affiche une **liste de tâches** se réinitialisant automatiquement selon leur fréquence. Chaque tâche et son état de complétion sont persistés **par personnage** via AceDB.
 
 Les resets ont lieu à **5h00, heure serveur** :
 
@@ -57,7 +57,7 @@ L'infobulle indique le nombre de tâches restantes par fréquence.
 
 Choisir une fréquence, saisir un libellé, cliquer sur **Ajouter**. Chaque tâche existante peut être renommée, recatégorisée ou supprimée, et les flèches en début de ligne la font monter ou descendre dans sa fréquence.
 
-La section **Templates de tâches** importe des listes prêtes à l'emploi, catégorie par catégorie. Le template du patch en cours (Midnight 12.1.5 : L'invasion des Aqir, Labyrinthe de Kindo'jan, raid de Kith'ix, recherches d'Orin) ne contient que les nouveautés du patch et change à chaque patch. Le template **Essentiels** regroupe les activités qui restent d'un patch à l'autre : Grand Coffre, Mythique+, Gouffres abondants, événement mondial, logement et Comptoir. Le bouton **Retirer la sélection** supprime les tâches importées depuis les catégories cochées.
+La section **Templates de tâches** importe des listes prêtes à l'emploi, catégorie par catégorie. Le template du patch en cours (Midnight 12.1.7 : L'invasion des Aqir, Labyrinthe de Kindo'jan, raid de Kith'ix, recherches d'Orin, Les Voies temporelles turbulentes VI, Voile d'hiver, Entrelacs de l'histoire) regroupe tout ce qui reste d'actualité pendant le patch et change à chaque patch. Le template **Essentiels** regroupe les activités qui restent d'un patch à l'autre : Grand Coffre, Mythique+, Gouffres abondants, événement bonus de la semaine, logement et Comptoir. Le bouton **Retirer la sélection** supprime les tâches importées depuis les catégories cochées.
 
 #### Options
 
@@ -101,7 +101,7 @@ La CI lance ces mêmes cibles sur chaque push et chaque pull request.
 
 ### Overview
 
-WhatTodo is a World of Warcraft addon (Midnight, 12.1.5) that displays a **to-do list** which resets automatically based on each task's frequency. Tasks and their completion state are stored **per character** through AceDB.
+WhatTodo is a World of Warcraft addon (Midnight, 12.1.7) that displays a **to-do list** which resets automatically based on each task's frequency. Tasks and their completion state are stored **per character** through AceDB.
 
 Resets happen at **5:00 AM server time**:
 
@@ -145,7 +145,7 @@ The tooltip shows the number of remaining tasks per frequency.
 
 Pick a frequency, type a label, click **Add**. Each existing task can be renamed, re-categorized or deleted, and the arrows at the start of each row move it up or down within its frequency.
 
-The **Task templates** section imports ready-made lists, one category at a time. The current patch template (Midnight 12.1.5: Aqir Invasion, Labyrinth of Kindo'jan, Kith'ix raid, Orin's research) only holds what the patch added and is replaced with each patch. The **Essentials** template gathers the activities that carry over from one patch to the next: Great Vault, Mythic+, Bountiful Delves, world event, housing and Trading Post. **Remove selected** deletes the tasks imported from the ticked categories.
+The **Task templates** section imports ready-made lists, one category at a time. The current patch template (Midnight 12.1.7: Aqir Invasion, Labyrinth of Kindo'jan, Kith'ix raid, Orin's research, Turbulent Timeways VI, Winter Veil, Talebound) holds everything still current during the patch and is replaced with each patch. The **Essentials** template gathers the activities that carry over from one patch to the next: Great Vault, Mythic+, Bountiful Delves, weekly bonus event, housing and Trading Post. **Remove selected** deletes the tasks imported from the ticked categories.
 
 #### Settings
 
