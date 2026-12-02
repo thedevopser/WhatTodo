@@ -2,8 +2,15 @@ dofile("tests/mock_wow_api.lua")
 dofile("Locales/enUS.lua") -- la migration des templates réaligne les libellés sur la locale
 -- Core/Migrations.lua attend le vararg (ADDON_NAME, WhatTodo) ; on l'injecte via loadfile.
 loadfile("Core/Migrations.lua")("WhatTodo", _G.WhatTodo)
+loadfile("Core/Reset.lua")("WhatTodo", _G.WhatTodo)
+loadfile("Core/Themes.lua")("WhatTodo", _G.WhatTodo)
+loadfile("Core/DisplaySettings.lua")("WhatTodo", _G.WhatTodo)
+loadfile("Core/Tasks.lua")("WhatTodo", _G.WhatTodo)
+loadfile("Core/SeasonTemplates.lua")("WhatTodo", _G.WhatTodo)
 
 local Migrations = _G.WhatTodo.Migrations
+local Tasks = _G.WhatTodo.Tasks
+local SeasonTemplates = _G.WhatTodo.SeasonTemplates
 local L = _G.WhatTodo_L
 
 -- Fabrique une db neuve telle qu'AceDB la présenterait après application des defaults.
@@ -183,7 +190,7 @@ describe("Migrations.Run — retrait des templates Midnight S1 et S2", function(
     end)
 
     it("ne touche pas aux tâches des templates en production", function()
-        local current = task("t1", L.TPL_1215_LABYRINTH or "Labyrinth", "midnight_12_1_5")
+        local current = task("t1", L.TPL_1215_LABYRINTH, "midnight_12_1_7")
         local db = db160({ current })
         Migrations.Run(db)
         assert.same({ current }, db.profile.tasks)
@@ -224,5 +231,95 @@ describe("Migrations.Run — retrait des templates Midnight S1 et S2", function(
         local before = labels(db.profile.tasks)
         Migrations.Run(db)
         assert.same(before, labels(db.profile.tasks))
+    end)
+end)
+
+
+describe("Migrations.Run — passage au template Midnight 12.1.7", function()
+    -- db au niveau 1.7.0 : versions char 2 et global 1
+    local function db170(profileTasks, globalTasks)
+        return {
+            char = { dbVersion = 2, display = {}, minimap = {} },
+            profile = { tasks = profileTasks or {}, nextId = 50 },
+            global = { tasks = globalTasks or {}, nextId = 50, dbVersion = 1 },
+        }
+    end
+
+    local function task(id, label, templateSeason, extra)
+        local t = { id = id, label = label, frequency = "weekly", templateSeason = templateSeason, order = 1 }
+        for k, v in pairs(extra or {}) do t[k] = v end
+        return t
+    end
+
+    it("rattache au template 12.1.7 une tâche importée en 12.1.5, libellé, coche et ordre inchangés", function()
+        local db = db170({
+            task("t1", L.TPL_1215_LABYRINTH, "midnight_12_1_5", { lastCompleted = 1234, order = 7 }),
+        })
+        Migrations.Run(db)
+        assert.same(
+            task("t1", L.TPL_1215_LABYRINTH, "midnight_12_1_7", { lastCompleted = 1234, order = 7 }),
+            db.profile.tasks[1]
+        )
+    end)
+
+    it("rattache aussi les tâches de compte importées en 12.1.5", function()
+        local db = db170({}, { task("a1", "Mon suivi de compte", "midnight_12_1_5") })
+        Migrations.Run(db)
+        assert.equals("midnight_12_1_7", db.global.tasks[1].templateSeason)
+    end)
+
+    it("renomme la tâche d'événement des Essentiels, importée en anglais ou en français", function()
+        local db = db170({
+            task("t1", "World event weekly quest", "essentials", { lastCompleted = 1234, order = 3 }),
+            task("t2", "Quête hebdo d'événement mondial", "essentials", { order = 4 }),
+        })
+        Migrations.Run(db)
+        assert.same({
+            task("t1", L.TPL_WORLD_EVENT, "essentials", { lastCompleted = 1234, order = 3 }),
+            task("t2", L.TPL_WORLD_EVENT, "essentials", { order = 4 }),
+        }, db.profile.tasks)
+    end)
+
+    it("ne renomme pas une tâche sans marqueur ou d'une autre saison qui porte l'ancien libellé", function()
+        local manual = task("t1", "World event weekly quest", nil)
+        local foreign = task("t2", "Quête hebdo d'événement mondial", "test_season")
+        local db = db170({ manual, foreign })
+        Migrations.Run(db)
+        assert.same({ manual, foreign }, db.profile.tasks)
+    end)
+
+    it("ne touche pas aux autres tâches des Essentiels", function()
+        local vault = task("t1", L.TPL_GREAT_VAULT, "essentials")
+        local db = db170({ vault })
+        Migrations.Run(db)
+        assert.same({ vault }, db.profile.tasks)
+    end)
+
+    it("passe par le step char 3 et le step global 2", function()
+        local db = db170()
+        Migrations.Run(db)
+        assert.equals(3, db.char.dbVersion)
+        assert.equals(2, db.global.dbVersion)
+    end)
+
+    it("rejouer la migration ne change plus rien", function()
+        local db = db170({
+            task("t1", L.TPL_1215_WAHDU, "midnight_12_1_5"),
+            task("t2", "World event weekly quest", "essentials"),
+        })
+        Migrations.Run(db)
+        local before = { db.profile.tasks[1].templateSeason, db.profile.tasks[2].label }
+        db.char.dbVersion = 2
+        db.global.dbVersion = 1
+        Migrations.Run(db)
+        assert.same(before, { db.profile.tasks[1].templateSeason, db.profile.tasks[2].label })
+    end)
+
+    it("permet de retirer depuis le template 12.1.7 les tâches importées en 12.1.5", function()
+        local db = db170({ task("t1", L.TPL_1215_RAID_KITHIX, "midnight_12_1_5") })
+        Migrations.Run(db)
+        Tasks.Init(db)
+        assert.equals(1, SeasonTemplates.Remove("midnight_12_1_7", { raid = true }))
+        assert.same({}, db.profile.tasks)
     end)
 end)

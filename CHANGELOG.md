@@ -4,6 +4,19 @@ All notable changes to WhatTodo are documented here.
 
 ---
 
+## [1.8.0]
+
+### Added
+- **Midnight 12.1.7 template**, selected by default, replacing Midnight 12.1.5. It now holds everything still current during the patch rather than only what the patch added: the four 12.1.5 categories with their labels unchanged (Aqir Invasion, Labyrinth of Kindo'jan, Raid, Orin's research), plus Events (Turbulent Timeways VI weekly Timewalking quest, Winter Veil's Greench daily) and Talebound (weekly cap, account)
+
+### Changed
+- Added `120107` to `## Interface` for WoW patch 12.1.7 — the addon is no longer flagged as out of date by the client
+- The Essentials world event task is renamed "Weekly bonus event quest"
+
+### Migration
+- Tasks imported from the Midnight 12.1.5 template are moved to Midnight 12.1.7, keeping label, completion state and order, so "Remove selected" still finds them
+- Essentials tasks imported as "World event weekly quest" (English or French label) take the new label. Unmarked and manual tasks are left alone
+
 ## [1.7.0]
 
 ### Added

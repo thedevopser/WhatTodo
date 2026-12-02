@@ -52,17 +52,20 @@ L.TPL_CAT_WORLD     = "Monde"
 L.TPL_GREAT_VAULT   = "Grand Coffre"
 L.TPL_MYTHIC_PLUS   = "Mythique+ (meilleures clés)"
 L.TPL_BOUNTIFUL_DELVE = "Gouffres abondants (clés)"
-L.TPL_WORLD_EVENT   = "Quête hebdo d'événement mondial"
+L.TPL_WORLD_EVENT   = "Événement bonus de la semaine (quête hebdo)"
 L.TPL_HOUSING       = "Quête hebdo de logement"
 L.TPL_TRADING_POST  = "Comptoir"
 
--- Midnight 12.1.5. « L'invasion des Aqir » et « Vénithe ascendante » viennent du
--- client FR ; les autres noms propres restent à confirmer en jeu.
-L.TPL_SEASON_MIDNIGHT_12_1_5 = "Midnight 12.1.5"
+-- Midnight 12.1.7. « L'invasion des Aqir », « Vénithe ascendante », « Les Voies
+-- temporelles turbulentes VI » et « Entrelacs de l'histoire » viennent du client FR ;
+-- les autres noms propres (dont le Grinch) restent à confirmer en jeu.
+L.TPL_SEASON_MIDNIGHT_12_1_7 = "Midnight 12.1.7"
 L.TPL_CAT_AQIR      = "L'invasion des Aqir"
 L.TPL_CAT_LABYRINTH = "Labyrinthe de Kindo'jan"
 L.TPL_CAT_RAID      = "Raid"
 L.TPL_CAT_ORIN      = "Recherches d'Orin"
+L.TPL_CAT_EVENTS    = "Événements"
+L.TPL_CAT_TALEBOUND = "Entrelacs de l'histoire"
 L.TPL_1215_AQIR_BOSS       = "L'invasion des Aqir : 1er boss Monstruosité (sacoche)"
 L.TPL_1215_AQIR_REPUTATION = "L'invasion des Aqir (réputation Enclave)"
 L.TPL_1215_WAHDU           = "Quête de Wah'du (salle désignée, T8+)"
@@ -70,6 +73,9 @@ L.TPL_1215_LABYRINTH       = "Labyrinthe de Kindo'jan : 9 salles + Kindo'jan"
 L.TPL_1215_RAID_KITHIX     = "Raid : la Libération de Kith'ix"
 L.TPL_1215_VOIDCORE        = "Noyau du Vide nébuleux (Orin)"
 L.TPL_1215_VENOMSTONES     = "Vénithe ascendante (10 par amélioration)"
+L.TPL_1217_TIMEWAYS        = "Les Voies temporelles turbulentes VI : 5 donjons Marcheurs du temps (Aethas)"
+L.TPL_1217_GREENCH         = "Voile d'hiver : le Grinch (monture)"
+L.TPL_1217_TALEBOUND       = "Entrelacs de l'histoire (Talebound) : plafond hebdo"
 
 -- Titre de section : libellé, tâches faites, total
 L.SECTION_PROGRESS  = "%s %d/%d"
@@ -106,6 +112,6 @@ L.THEME_BLIZZARD    = "Blizzard"
 L.THEME_TRANSPARENT = "Transparent"
 
 -- Popup de nouveautés
-L.CHANGELOG_TITLE   = "WhatTodo — Nouveautés (1.7.0)"
-L.CHANGELOG_BODY    = "Les templates de tâches sont refaits pour le patch 12.1.5. Le template Midnight 12.1.5 ne contient que les nouveautés du patch : L'invasion des Aqir, le Labyrinthe de Kindo'jan, le raid de Kith'ix et les recherches d'Orin. Le nouveau template Essentiels regroupe ce qui reste d'un patch à l'autre : Grand Coffre, Mythique+, Gouffres abondants, événement mondial, logement et Comptoir.\n\nLes tâches importées depuis les saisons 1 et 2 ont été nettoyées. Celles que reprennent les Essentiels restent dans votre liste avec leur avancement ; vos propres tâches ne sont pas touchées."
+L.CHANGELOG_TITLE   = "WhatTodo — Nouveautés (1.8.0)"
+L.CHANGELOG_BODY    = "Template du patch 12.1.7 : Midnight 12.1.7 remplace Midnight 12.1.5 et regroupe désormais tout ce qui reste d'actualité pendant le patch. L'invasion des Aqir, le Labyrinthe de Kindo'jan, le raid de Kith'ix et les recherches d'Orin restent, rejoints par Les Voies temporelles turbulentes VI, le Grinch du Voile d'hiver et le plafond hebdo d'Entrelacs de l'histoire.\n\nLes tâches importées depuis le template 12.1.5 sont conservées avec leur avancement et rattachées au 12.1.7. Dans les Essentiels, la tâche d'événement mondial devient « Événement bonus de la semaine (quête hebdo) »."
 L.CHANGELOG_CLOSE   = "Compris"

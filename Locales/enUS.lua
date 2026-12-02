@@ -51,16 +51,19 @@ L.TPL_CAT_WORLD     = "World"
 L.TPL_GREAT_VAULT   = "Great Vault"
 L.TPL_MYTHIC_PLUS   = "Mythic+ (best keys)"
 L.TPL_BOUNTIFUL_DELVE = "Bountiful Delves (keys)"
-L.TPL_WORLD_EVENT   = "World event weekly quest"
+L.TPL_WORLD_EVENT   = "Weekly bonus event quest"
 L.TPL_HOUSING       = "Housing weekly quest"
 L.TPL_TRADING_POST  = "Trading Post"
 
--- Midnight 12.1.5 : uniquement les nouveautés du patch
-L.TPL_SEASON_MIDNIGHT_12_1_5 = "Midnight 12.1.5"
+-- Midnight 12.1.7 : tout ce qui reste d'actualité pendant le patch. Les libellés
+-- TPL_1215_* sont repris tels quels pour ne pas dupliquer les tâches déjà importées.
+L.TPL_SEASON_MIDNIGHT_12_1_7 = "Midnight 12.1.7"
 L.TPL_CAT_AQIR      = "Aqir Invasion"
 L.TPL_CAT_LABYRINTH = "Labyrinth of Kindo'jan"
 L.TPL_CAT_RAID      = "Raid"
 L.TPL_CAT_ORIN      = "Orin's research"
+L.TPL_CAT_EVENTS    = "Events"
+L.TPL_CAT_TALEBOUND = "Talebound"
 L.TPL_1215_AQIR_BOSS       = "Aqir Invasion: first Monstrosity kill (satchel)"
 L.TPL_1215_AQIR_REPUTATION = "Aqir Invasion (Research Enclave rep)"
 L.TPL_1215_WAHDU           = "Wah'du's request (designated chamber, T8+)"
@@ -68,6 +71,9 @@ L.TPL_1215_LABYRINTH       = "Labyrinth of Kindo'jan: 9 chambers + Kindo'jan"
 L.TPL_1215_RAID_KITHIX     = "Raid: The Unbinding of Kith'ix"
 L.TPL_1215_VOIDCORE        = "Nebulous Voidcore (Orin)"
 L.TPL_1215_VENOMSTONES     = "Ascendant Venomstones (10 per upgrade)"
+L.TPL_1217_TIMEWAYS        = "Turbulent Timeways VI: 5 Timewalking dungeons (Aethas)"
+L.TPL_1217_GREENCH         = "Winter Veil: The Greench (mount)"
+L.TPL_1217_TALEBOUND       = "Talebound: weekly cap"
 
 -- Titre de section : libellé, tâches faites, total
 L.SECTION_PROGRESS  = "%s %d/%d"
@@ -104,6 +110,6 @@ L.THEME_BLIZZARD    = "Blizzard"
 L.THEME_TRANSPARENT = "Transparent"
 
 -- Popup de nouveautés
-L.CHANGELOG_TITLE   = "WhatTodo — What's new (1.7.0)"
-L.CHANGELOG_BODY    = "Task templates have been rebuilt for patch 12.1.5. The Midnight 12.1.5 template only holds what the patch added: Aqir Invasion, Labyrinth of Kindo'jan, the Kith'ix raid and Orin's research. The new Essentials template gathers what carries over from patch to patch: Great Vault, Mythic+, Bountiful Delves, world event, housing and Trading Post.\n\nThe Season 1 and Season 2 tasks you had imported have been cleaned up. Those covered by Essentials stay in your list with their progress; your own tasks are untouched."
+L.CHANGELOG_TITLE   = "WhatTodo — What's new (1.8.0)"
+L.CHANGELOG_BODY    = "Patch 12.1.7 template: Midnight 12.1.7 replaces Midnight 12.1.5 and now holds everything still current during the patch. Aqir Invasion, Labyrinth of Kindo'jan, the Kith'ix raid and Orin's research stay, joined by Turbulent Timeways VI, Winter Veil's Greench and the Talebound weekly cap.\n\nTasks you imported from the 12.1.5 template are kept with their progress and now belong to 12.1.7. In Essentials, the world event task is renamed \"Weekly bonus event quest\"."
 L.CHANGELOG_CLOSE   = "Got it"
