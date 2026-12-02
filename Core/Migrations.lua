@@ -127,6 +127,28 @@ local function migrateRetiredTemplates(tasks)
   return kept
 end
 
+-- 1.8.0 : le template de patch 12.1.5 devient 12.1.7 avec les mêmes libellés, et la
+-- tâche d'événement des Essentiels change de libellé. Anciens libellés figés en
+-- anglais et en français, comme pour la 1.7.0.
+local PATCH_SEASON_RENAMES = { midnight_12_1_5 = "midnight_12_1_7" }
+
+local RETIRED_WORLD_EVENT_LABELS = {
+  ["World event weekly quest"] = true,
+  ["Quête hebdo d'événement mondial"] = true,
+}
+
+local function migrateToMidnight1217(tasks)
+  for _, task in ipairs(tasks) do
+    local renamedSeason = PATCH_SEASON_RENAMES[task.templateSeason]
+    if renamedSeason then
+      task.templateSeason = renamedSeason
+    elseif task.templateSeason == "essentials" and RETIRED_WORLD_EVENT_LABELS[task.label] then
+      task.label = L.TPL_WORLD_EVENT
+    end
+  end
+  return tasks
+end
+
 -- Framework de migration de schéma SavedVariables.
 -- Chaque step déclare sa portée et reçoit la table AceDB complète pour pouvoir
 -- déplacer des données entre sous-tables (ex : db.char -> db.profile).
@@ -156,10 +178,24 @@ Migrations.steps = {
     end,
   },
   {
+    version = 3,
+    scope = "char",
+    apply = function(db)
+      db.profile.tasks = migrateToMidnight1217(db.profile.tasks)
+    end,
+  },
+  {
     version = 1,
     scope = "global",
     apply = function(db)
       db.global.tasks = migrateRetiredTemplates(db.global.tasks)
+    end,
+  },
+  {
+    version = 2,
+    scope = "global",
+    apply = function(db)
+      db.global.tasks = migrateToMidnight1217(db.global.tasks)
     end,
   },
 }
