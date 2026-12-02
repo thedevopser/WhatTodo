@@ -12,8 +12,8 @@ local L = WhatTodo_L
 -- Essentiels (activités stables d'un patch à l'autre) ensuite.
 SeasonTemplates.seasons = {
   {
-    key = "midnight_12_1_5",
-    label = L.TPL_SEASON_MIDNIGHT_12_1_5,
+    key = "midnight_12_1_7",
+    label = L.TPL_SEASON_MIDNIGHT_12_1_7,
     categories = {
       {
         key = "aqir",
@@ -46,6 +46,21 @@ SeasonTemplates.seasons = {
           { labelKey = "TPL_1215_VENOMSTONES", frequency = "weekly", scope = "char" },
         },
       },
+      {
+        key = "events",
+        label = L.TPL_CAT_EVENTS,
+        items = {
+          { labelKey = "TPL_1217_TIMEWAYS", frequency = "weekly", scope = "char" },
+          { labelKey = "TPL_1217_GREENCH",  frequency = "daily",  scope = "char" },
+        },
+      },
+      {
+        key = "talebound",
+        label = L.TPL_CAT_TALEBOUND,
+        items = {
+          { labelKey = "TPL_1217_TALEBOUND", frequency = "weekly", scope = "account" },
+        },
+      },
     },
   },
   {
@@ -74,7 +89,7 @@ SeasonTemplates.seasons = {
   },
 }
 
-SeasonTemplates.defaultSeason = "midnight_12_1_5"
+SeasonTemplates.defaultSeason = "midnight_12_1_7"
 
 local EMPTY = {}
 
